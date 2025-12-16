@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://www.example.com/soap/ws"
+           xmlns:tns="http://www.example.com/soap/ws"
+           elementFormDefault="qualified">
+
+    <xs:element name="CustomerRequest" type="tns:CustomerRequestType"/>
+    <xs:complexType name="CustomerRequestType">
+        <xs:sequence>
+            <xs:element name="customerId" type="xs:int"/>
+            <xs:element name="loanAmount" type="xs:double"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:element name="Acknowledgement" type="tns:AcknowledgementType"/>
+    <xs:complexType name="AcknowledgementType">
+        <xs:sequence>
+            <xs:element name="approved" type="xs:boolean"/>
+            <xs:element name="message" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>
